@@ -1,8 +1,9 @@
 # Local AI Chatbot
 
-A lightweight local AI chatbot built using Python, Streamlit, and Ollama. It uses the Qwen3 1.7B language model to generate responses without requiring paid cloud AI APIs.
+A lightweight local AI chatbot built with **Python, Streamlit, and Ollama**. It uses the **Qwen3 1.7B** language model to generate responses locally without requiring paid cloud AI APIs.
 
 ## Tech Stack
+
 - Python
 - Streamlit
 - Ollama
@@ -10,67 +11,88 @@ A lightweight local AI chatbot built using Python, Streamlit, and Ollama. It use
 - Requests
 
 ## Features
+
 - Local LLM inference
 - Interactive chat interface
-- Conversation history during the session
+- Session-based conversation history
 - No paid AI API key required
 - REST API integration with Ollama
 
 ## Prerequisites
+
 - Python 3.10+
-- Ollama
+- Ollama installed and running
 - Qwen3 1.7B model
 
 ## Installation
 
-Clone the repository:
+**1. Clone the repository**
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd ollama-chatbot
+git clone https://github.com/akhileshr24/local-AI-chatbot.git
+cd local-AI-chatbot
 ```
 
-Create a virtual environment:
+**2. Create a virtual environment**
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it on Windows:
+**3. Activate the virtual environment**
+
+Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+**4. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Download the model:
+**5. Download the Ollama model**
 
 ```bash
 ollama pull qwen3:1.7b
 ```
 
-Run the application:
+**6. Run the application**
 
 ```bash
 streamlit run app.py
 ```
 
-Open http://localhost:8501 in your browser.
+Open your browser at:
+
+http://localhost:8501
 
 ## Architecture
 
-Streamlit UI → Python Requests → Ollama REST API → Qwen3 LLM
+```text
+User
+  ↓
+Streamlit Chat Interface
+  ↓
+Python Requests
+  ↓
+Ollama REST API
+  ↓
+Qwen3 1.7B LLM
+  ↓
+Generated Response
+```
 
 ## Important Notes
+
 - No paid inference API key is required.
 - Ollama must be installed and running locally.
-- Model inference uses the host computer's resources.
-- The application is configured for local development, not public deployment as-is.
+- Model inference uses your computer's CPU/GPU and RAM.
+- The application is designed for local development and is not configured for public deployment as-is.
+- The model files are not included in this repository. Download them using Ollama.
 
 ## License
-MIT
+
+This project is licensed under the [MIT License](https://opensource.org/license/mit).
